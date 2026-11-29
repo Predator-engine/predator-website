@@ -2,8 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>PREDATOR_Chess Engines — Born for Victory</title>
+    <title>PREDATOR Chess Engines & EPD Analyzer — Born for Victory</title>
+    <meta name="description" content="Official projects by Eugeniusz Olesiński: PREDATOR and SOLIDOR chess engines, plus Predator EPD Analyzer. Downloads, project information and resources.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050814">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PREDATOR Chess Ecosystem — PREDATOR · SOLIDOR · EPD Analyzer">
+    <meta property="og:description" content="Explore the PREDATOR and SOLIDOR chess engines and Predator EPD Analyzer by Eugeniusz Olesiński.">
+    <meta property="og:image" content="PREDATOR.png">
+    <meta name="robots" content="index,follow">
 
   <style>
     :root {
@@ -1231,7 +1238,33 @@ img:focus, img:active {
         .counter-label { font-size: 0.62rem; }
         #visitor-count { font-size: 0.85rem; }
     }
-    </style>
+    
+    /* AI collaborators */
+    .ai-partners { max-width: 900px; }
+    .ai-partner-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:16px auto 10px; }
+    .ai-partner-card { min-width:0; padding:18px; border:1px solid rgba(95,208,255,.25); border-radius:14px; background:linear-gradient(145deg,rgba(17,30,55,.82),rgba(7,12,25,.92)); box-shadow:0 8px 24px rgba(0,0,0,.22); }
+    .ai-partner-card img { width:76px; height:76px; object-fit:contain; display:block; margin:0 auto 8px; filter:drop-shadow(0 0 12px rgba(95,208,255,.45)); }
+    .ai-partner-card h3 { margin:5px 0 7px; color:#e7f5ff; font-size:1.05rem; }
+    .ai-partner-card p { margin:0; color:#b9c9df; font-size:.92rem; }
+    .chatgpt-mark { width:76px; height:76px; margin:0 auto 8px; display:grid; place-items:center; border-radius:50%; color:#bdf8e8; font-size:48px; background:radial-gradient(circle,#17483f,#0a1720 72%); box-shadow:0 0 18px rgba(95,220,190,.35); }
+    .ai-partner-disclaimer { margin:12px auto 0 !important; max-width:760px; color:#899bb5 !important; font-size:.78rem; }
+    @media(max-width:600px){ .ai-partner-grid{grid-template-columns:1fr;} }
+    @media(prefers-reduced-motion:reduce){ *,*::before,*::after{scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;} }
+
+
+.project-manifesto{max-width:1160px;margin:34px auto;padding:clamp(24px,4vw,48px);border:1px solid rgba(95,208,255,.28);border-radius:24px;background:radial-gradient(circle at 8% 0%,rgba(255,59,59,.13),transparent 34%),radial-gradient(circle at 92% 100%,rgba(27,140,255,.2),transparent 38%),linear-gradient(135deg,#0b1020,#070b16 68%);box-shadow:0 18px 55px rgba(0,0,0,.24);}
+.manifesto-kicker{font-size:.76rem;font-weight:800;letter-spacing:.2em;color:#75d9ff;text-transform:uppercase}
+.project-manifesto h2{max-width:800px;margin:12px 0;color:#effaff;font-size:clamp(1.8rem,4vw,3rem);line-height:1.08;text-shadow:0 0 24px rgba(95,208,255,.18)}
+.manifesto-lead{max-width:900px;color:#c8d8ec;font-size:1.08rem;line-height:1.8}
+.manifesto-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.manifesto-columns article{padding:20px;border:1px solid rgba(95,208,255,.18);border-radius:16px;background:rgba(255,255,255,.035)}
+.manifesto-columns article span{color:#ff8585;font-size:.72rem;font-weight:900;letter-spacing:.16em}
+.manifesto-columns h3{margin:10px 0;color:#eafaff}
+.manifesto-columns p{margin:0;color:#b9c9df;line-height:1.7}
+.manifesto-signoff{margin:26px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);color:#75d9ff;font-weight:700;letter-spacing:.03em}
+@media(max-width:760px){.manifesto-columns{grid-template-columns:1fr}.project-manifesto{margin:22px 12px}}
+
+</style>
 
 
 
@@ -1243,10 +1276,89 @@ img:focus, img:active {
       gtag('js', new Date());
       gtag('config', 'G-CTQTSVMHTE');
     </script>
+
+<style>
+/* PROJECT HUB additions */
+.site-nav{position:sticky;top:0;z-index:1000;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:12px 16px;background:rgba(3,8,22,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(95,208,255,.28)}
+.site-nav a{color:#dff7ff;text-decoration:none;padding:9px 14px;border:1px solid rgba(95,208,255,.28);border-radius:999px;font-size:.92rem;transition:.2s}
+.site-nav a:hover{color:#fff;border-color:#5fd0ff;background:rgba(27,140,255,.18);box-shadow:0 0 16px rgba(95,208,255,.25)}
+.ecosystem-showcase{max-width:1160px;margin:34px auto;padding:clamp(22px,4vw,42px);border:1px solid rgba(95,208,255,.42);border-radius:22px;background:radial-gradient(circle at 15% 0,rgba(27,140,255,.16),transparent 38%),linear-gradient(135deg,#0b1429,#080b17 72%);box-shadow:0 0 28px rgba(27,140,255,.12)}
+.ecosystem-showcase>h2{text-align:center;color:#eafaff;font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 10px;text-shadow:0 0 18px rgba(95,208,255,.25)}
+.ecosystem-lead{text-align:center;max-width:780px;margin:0 auto 26px;color:#c8d8ec;line-height:1.75}
+.ecosystem-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ecosystem-card{min-width:0;padding:24px;border:1px solid rgba(95,208,255,.22);border-radius:16px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;align-items:flex-start}
+.ecosystem-card h3{margin:12px 0 8px;color:#eafaff;font-size:1.35rem}
+.ecosystem-card p{color:#c8d8ec;line-height:1.7;margin:0 0 16px}
+.ecosystem-card img{width:auto;max-width:190px;height:118px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(95,208,255,.25))}
+.ecosystem-card .solidor-btn{margin-top:auto}
+@media(max-width:720px){.ecosystem-cards{grid-template-columns:1fr}.ecosystem-card{align-items:center;text-align:center}}
+.analyzer-section{position:relative;overflow:hidden;margin:34px auto;padding:clamp(22px,4vw,42px);max-width:1160px;border:1px solid rgba(95,208,255,.48);border-radius:22px;background:radial-gradient(circle at 85% 15%,rgba(27,140,255,.22),transparent 36%),linear-gradient(135deg,#0b1429,#080b17 70%);box-shadow:0 0 28px rgba(27,140,255,.13)}
+.analyzer-grid{display:grid;grid-template-columns:minmax(220px, .85fr) minmax(0,1.4fr);gap:30px;align-items:center}
+/* Forum CTA must stay in normal document flow; legacy .analyzer-action is absolutely positioned elsewhere. */
+#forum .analyzer-action{position:static;top:auto;right:auto;flex:0 0 auto;max-width:100%;white-space:normal;text-align:center;line-height:1.35;box-sizing:border-box}
+#forum .forum-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+#forum .forum-url{color:#8bdfff;overflow-wrap:anywhere}
+@media(max-width:720px){#forum .forum-links{align-items:stretch;flex-direction:column}#forum .forum-links .analyzer-action{width:100%}}
+.analyzer-logo{display:block;width:100%;max-width:390px;height:auto;margin:auto;border-radius:16px;filter:drop-shadow(0 0 22px rgba(95,208,255,.28))}
+.analyzer-kicker{color:#72d9ff;text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:800}
+.analyzer-section h2{margin:.35em 0;color:#eafaff;font-size:clamp(1.7rem,3vw,2.5rem);text-shadow:0 0 18px rgba(95,208,255,.3)}
+.analyzer-section p{color:#c8d8ec;line-height:1.75}
+.analyzer-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.analyzer-point{padding:12px 14px;border:1px solid rgba(95,208,255,.18);border-radius:12px;background:rgba(255,255,255,.035);color:#e6f4ff}
+.analyzer-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.analyzer-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 19px;border-radius:10px;text-decoration:none;font-weight:800;transition:.2s}
+.analyzer-btn.primary{background:linear-gradient(110deg,#168bff,#43c9ed);color:#03101e;box-shadow:0 5px 22px rgba(27,140,255,.24)}
+.analyzer-btn.secondary{color:#dff7ff;border:1px solid rgba(95,208,255,.48);background:rgba(95,208,255,.06)}
+.analyzer-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.project-note{font-size:.88rem;color:#91a9c5!important;margin-top:14px}
+@media(max-width:720px){.analyzer-grid{grid-template-columns:1fr}.analyzer-logo{max-width:290px}.analyzer-points{grid-template-columns:1fr}.site-nav{position:relative}.site-nav a{font-size:.82rem;padding:8px 11px}}
+</style>
+
+
+<style>
+  /* 2026 polish: clearer navigation, responsive project hub and accessibility */
+  html { scroll-behavior:smooth; scroll-padding-top:82px; }
+  .skip-link { position:absolute; left:12px; top:-60px; z-index:100000; padding:10px 14px; background:#5fd0ff; color:#03101e; border-radius:8px; font-weight:800; }
+  .skip-link:focus { top:12px; }
+  .site-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px; }
+  .site-nav a, .lang-switch button { border-radius:9px; }
+  .lang-switch { display:flex; gap:5px; margin-left:8px; }
+  .lang-switch button { border:1px solid rgba(95,208,255,.5); background:#101a31; color:#dff7ff; padding:8px 11px; font-weight:800; cursor:pointer; }
+  .lang-switch button[aria-pressed="true"] { background:#5fd0ff; color:#04101b; }
+  .project-hub { max-width:1160px; margin:30px auto; padding:0 18px; }
+  .project-hub-intro { text-align:center; color:#b9c9df; margin:0 auto 18px; max-width:760px; line-height:1.65; }
+  .project-hub-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .project-hub-card { display:flex; flex-direction:column; min-width:0; padding:20px; border:1px solid rgba(95,208,255,.25); border-radius:16px; background:linear-gradient(145deg,rgba(17,30,55,.88),rgba(7,12,25,.96)); box-shadow:0 10px 28px rgba(0,0,0,.24); text-decoration:none; color:#f5faff; transition:transform .2s,border-color .2s,box-shadow .2s; }
+  .project-hub-card:hover, .project-hub-card:focus-visible { transform:translateY(-4px); border-color:#5fd0ff; box-shadow:0 12px 32px rgba(27,140,255,.2); }
+  .project-hub-card .hub-label { color:#72d9ff; font-size:.75rem; font-weight:900; letter-spacing:.15em; text-transform:uppercase; }
+  .project-hub-card strong { font-size:1.28rem; margin:7px 0; }
+  .project-hub-card span:last-child { color:#b9c9df; line-height:1.55; font-size:.92rem; }
+  .project-hub-card .hub-arrow { margin-top:auto; padding-top:14px; color:#72d9ff; font-weight:800; }
+  .project-note { font-size:.82rem; color:#9eabc2 !important; }
+  .site-footer-note { color:#9eabc2; font-size:.82rem; text-align:center; margin:10px auto 0; max-width:900px; line-height:1.6; }
+  a:focus-visible, button:focus-visible { outline:2px solid #fff !important; outline-offset:3px; }
+  img, video { max-width:100%; }
+  @media(max-width:760px) { .project-hub-grid { grid-template-columns:1fr; } .site-nav { padding:8px; } .lang-switch { width:100%; justify-content:center; margin:5px 0 0; } }
+  @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+</style>
+
+
+<style>
+.project-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}
+.project-detail-card{min-width:0;padding:20px;border:1px solid rgba(95,208,255,.22);border-radius:15px;background:linear-gradient(145deg,rgba(17,30,55,.78),rgba(7,12,25,.9))}
+.project-detail-card h3{margin:0 0 10px;color:#8bdfff;font-size:1.08rem}
+.project-detail-card p{margin:0;color:#c8d8ec;line-height:1.7}
+.project-roadmap{max-width:1160px;margin:36px auto;padding:clamp(22px,4vw,40px);border:1px solid rgba(255,72,87,.3);border-radius:20px;background:radial-gradient(circle at 90% 0,rgba(255,59,59,.12),transparent 35%),linear-gradient(135deg,#11101a,#080b17 72%)}
+.project-roadmap h2{color:#f2f7ff;font-size:clamp(1.7rem,3vw,2.3rem)}
+.project-roadmap>p{max-width:900px;color:#c8d8ec;line-height:1.75}
+@media(max-width:720px){.project-detail-grid{grid-template-columns:1fr}.project-roadmap{margin:24px 12px}}
+</style>
+
 </head>
 
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- TOP BAR -->
 <div id="top-info-bar">
@@ -1264,7 +1376,7 @@ img:focus, img:active {
 </audio>
 
  <header>
-    <a href="https://www.iccf.com/player?id=421354" target="_blank">
+    <a href="https://www.iccf.com/player?id=421354" target="_blank" rel="noopener noreferrer">
         <img src="ICCF.png" alt="ICCF Logo" class="logo-left">
     </a>
 
@@ -1281,22 +1393,32 @@ img:focus, img:active {
          <div class="copilot-symbol-right"></div>
 
         <div class="creator-photo-frame">
-        <a href="https://mega.nz/file/AnpCiKIK#FNDMiXbT1fixdIeSMtyRrlBsbDRYlCRDYOXXId9VHqs" target="_blank" style="text-decoration: none; color: inherit;">
+        <a href="https://mega.nz/file/AnpCiKIK#FNDMiXbT1fixdIeSMtyRrlBsbDRYlCRDYOXXId9VHqs" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
         <img src="PREDATOR_2.png" class="creator-photo" alt="Author photo">
        </a>
      </div>
 
             <div class="creator-line"></div>
 
-        <p class="creator-signature">
-    Author of the PREDATOR & SOLIDOR - Eugeniusz Olesiński
+        <p class="creator-signature" data-i18n="creatorSignature">
+    Autor projektów szachowych PREDATOR, SOLIDOR i PREDATOR EPD ANALYZER oraz książek szachowych poświęconych praktycznej pracy z programami takimi jak Fritz, Rebel i Banksia — Eugeniusz Olesiński
 </p>
 
-<div class="copilot-partner">
-    <h2>AI Partner — Copilot</h2>
-    <p>A symbolic presence at the creator's right and left. 
-    A light that supports, analyzes and guides. 
-    Not a face. Not a figure. Presence.</p>
+<div class="copilot-partner ai-partners" aria-label="AI tools supporting the project">
+    <h2 data-i18n="aiTitle">AI COLLABORATORS</h2>
+    <div class="ai-partner-grid">
+      <div class="ai-partner-card">
+        <img src="Copilot.png" alt="Microsoft Copilot logo" loading="lazy">
+        <h3>Microsoft Copilot</h3>
+        <p>AI assistant supporting research, ideas and project development.</p>
+      </div>
+      <div class="ai-partner-card chatgpt-card">
+        <div class="chatgpt-mark" aria-hidden="true">✳</div>
+        <h3>ChatGPT · OpenAI</h3>
+        <p>AI assistant supporting content structure, explanations, website improvements and technical brainstorming.</p>
+      </div>
+    </div>
+    <p class="ai-partner-disclaimer">AI tools are presented as independent assistants used in the development process. This does not imply an official commercial partnership or endorsement by Microsoft or OpenAI.</p>
 </div>
 
 
@@ -1304,12 +1426,22 @@ img:focus, img:active {
     <img src="PREDATOR.png" alt="Predator Engine Logo" class="logo-right">
 </a>
 <div class="analyzer-action">
-    <a href="https://mega.nz/fm/gj4RDTZS" target="_blank" rel="noopener noreferrer" class="database-access" lang="en" translate="no">
-        Predator Analyzer
+    <a href="#analyzer" class="database-access" lang="en" translate="no">
+        Predator EPD Analyzer ↓
     </a>
 </div>
 
 </header>
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#downloads" data-i18n="navDownloads">PREDATOR downloads</a>
+  <a href="#analyzer" data-i18n="navAnalyzer">EPD Analyzer</a>
+  <a href="#forum" data-i18n="navForum">Chess Forum</a>
+  <a href="#screens" data-i18n="navSolidor">SOLIDOR & Copilot</a>
+  <a href="#credits" data-i18n="navContact">Contact & license</a>
+  <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pl" aria-pressed="false">PL</button></div>
+</nav>
+
 <!-- PREDATOR NEON BANNER (BLUE VERSION) -->
 <div class="predator-banner" style="
     width: 100%;
@@ -1361,18 +1493,77 @@ img:focus, img:active {
 }
 </style>
 
-<main>
+<section class="project-hub" aria-label="Project overview">
+  <p class="project-hub-intro" data-i18n="hubIntro">An independent chess-technology workshop: engines, analysis tools and an international community. Explore the projects, follow their development and join the conversation.</p>
+  <div class="project-hub-grid">
+    <a class="project-hub-card" href="#downloads"><span class="hub-label">Chess engine</span><strong>PREDATOR</strong><span data-i18n="hubPredator">A UCI chess engine project with builds and resources for modern hardware.</span><span class="hub-arrow" data-i18n="hubExplore">Explore project →</span></a>
+    <a class="project-hub-card" href="#screens"><span class="hub-label">Chess engine</span><strong>SOLIDOR</strong><span data-i18n="hubSolidor">A separate engine project with its own identity and download area.</span><span class="hub-arrow" data-i18n="hubExplore">Explore project →</span></a>
+    <a class="project-hub-card" href="#analyzer"><span class="hub-label">EPD tools</span><strong>PREDATOR EPD ANALYZER</strong><span data-i18n="hubAnalyzer">A companion project for working with chess EPD material.</span><span class="hub-arrow" data-i18n="hubExplore">Explore project →</span></a>
+  </div>
+</section>
+<section class="project-manifesto" aria-labelledby="manifesto-title">
+  <div class="manifesto-kicker" data-i18n="manifestoKicker">INDEPENDENT CHESS DEVELOPMENT · IDEAS INTO PROJECTS</div>
+  <h2 id="manifesto-title" data-i18n="manifestoTitle">More than engines. A workshop for chess ideas.</h2>
+  <p class="manifesto-lead" data-i18n="manifestoLead">PREDATOR, SOLIDOR and the EPD Analyzer are different parts of one personal journey through computer chess: building, testing, studying positions, sharing resources and learning from other enthusiasts.</p>
+  <div class="manifesto-columns">
+    <article><span>01 / BUILD</span><h3 data-i18n="manifestoBuildTitle">Develop and refine</h3><p data-i18n="manifestoBuild">Engine projects are presented with their own identities, downloads and supporting material. The next step is clearer release history, technical notes and repeatable testing.</p></article>
+    <article><span>02 / UNDERSTAND</span><h3 data-i18n="manifestoStudyTitle">Study the position</h3><p data-i18n="manifestoStudy">The EPD Analyzer gives the project a dedicated place for EPD-based work. Its documentation will grow around verified features, real screenshots and practical examples.</p></article>
+    <article><span>03 / SHARE</span><h3 data-i18n="manifestoShareTitle">Open the conversation</h3><p data-i18n="manifestoShare">The SOLIDOR forum invites chess players worldwide to exchange analysis, discoveries, questions and ideas. The community is part of the project, not an afterthought.</p></article>
+  </div>
+  <p class="manifesto-signoff" data-i18n="manifestoSignoff">Independent spirit. Practical chess technology. An open invitation to the global chess community.</p>
+</section>
+
+<main id="main-content">
     <section id="about">
-        <h2>About Predator</h2>
-        <p>
-            Predator is a UCI-compatible chess engine focused on dynamic, sharp play and
-            modern search techniques. Built for practical strength, it combines speed,
-            clarity of options and a distinctive identity.
-        </p>
+        <h2 data-i18n="aboutTitle">About Predator</h2>
+        <p data-i18n="aboutIntro">PREDATOR is the flagship chess-engine project developed by Eugeniusz Olesiński. It brings together a recognizable playing identity, UCI engine releases, hardware-specific builds and supporting chess resources. The project is presented as a continuing independent development effort: a place where engine work, practical testing, opening resources and feedback from chess enthusiasts meet. Its ambition is not only to provide a downloadable engine, but to build a clear home for the project and the people interested in computer chess.</p>
+        <div class="project-detail-grid">
+          <article class="project-detail-card"><h3 data-i18n="predDetail1Title">Engine and compatibility</h3><p data-i18n="predDetail1">The website provides separate x64 AVX2 and BMI2 packages. The engine feature list also mentions UCI operation, MultiPV, Syzygy tablebases, multi-threading and configurable hash size.</p></article>
+          <article class="project-detail-card"><h3 data-i18n="predDetail2Title">Preparation and resources</h3><p data-i18n="predDetail2">The project page links opening-book resources, including CTG and Polyglot/BIN materials, alongside source-code access and a video presentation.</p></article>
+          <article class="project-detail-card"><h3 data-i18n="predDetail3Title">Project philosophy</h3><p data-i18n="predDetail3">The PREDATOR identity emphasizes active, uncompromising chess. The aim is to give engine users a recognizable project with clear downloads and supporting materials.</p></article>
+        </div>
     </section>
 
+
+<section id="analyzer" class="analyzer-section" aria-labelledby="analyzer-title">
+  <div class="analyzer-grid">
+    <div>
+      <img class="analyzer-logo" src="PREDATOR EPD Analyzer.png" alt="Predator EPD Analyzer logo" loading="lazy">
+    </div>
+    <div>
+      <div class="analyzer-kicker">Predator tools · EPD workspace</div>
+      <h2 id="analyzer-title" data-i18n="analyzerTitle">PREDATOR EPD ANALYZER</h2>
+      <p data-i18n="analyzerDesc">Predator EPD Analyzer to autorskie środowisko Eugeniusza Olesińskiego do pracy z pozycjami szachowymi FEN i EPD oraz analizy zewnętrznymi silnikami UCI. W codziennym warsztacie autora zastępuje Banksia w tym zakresie pracy. Łączy przygotowanie pozycji, analizę, porównywanie silników, raportowanie i pracę z partiami PGN w jednym programie.</p>
+      <p data-i18n="analyzerDetail">Program pozwala analizować od jednego do trzech silników UCI, porównywać ich ruchy i oceny, eksportować wyniki do CSV, grać z silnikiem oraz korzystać z integracji Lichess Bot API. To praktyczne narzędzie analityczne rozwijane wokół rzeczywistych potrzeb pracy z pozycjami i partiami.</p>
+      <div class="analyzer-points">
+        <div class="analyzer-point" data-i18n="analyzerPoint1">♟ EPD position analysis</div>
+        <div class="analyzer-point" data-i18n="analyzerPoint2">⚙ Replaces Banksia in this workflow</div>
+        <div class="analyzer-point">🔗 Direct MEGA access</div>
+        <div class="analyzer-point">💠 Official project identity</div>
+      </div>
+      <div class="analyzer-detail-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0;">
+        <article class="project-detail-card"><h3 data-i18n="analyzerCard1Title">FEN / EPD laboratory</h3><p data-i18n="analyzerCard1">Wklej wiele pozycji, wczytuj pliki FEN, EPD i TXT albo buduj pozycję w edytorze planszy. Program pomija nieprawidłowe wiersze podczas importu obsługiwanych plików.</p></article>
+        <article class="project-detail-card"><h3 data-i18n="analyzerCard2Title">Do trzech silników UCI</h3><p data-i18n="analyzerCard2">Wskaż od jednego do trzech silników UCI. Analizują pozycje kolejno, a wyniki można porównać według ruchu, oceny, głębokości, liczby węzłów i czasu.</p></article>
+        <article class="project-detail-card"><h3 data-i18n="analyzerCard3Title">Raporty i eksport</h3><p data-i18n="analyzerCard3">Twórz raport porównawczy, eksportuj tabelę do CSV, zapisuj tekstowy przebieg analizy i przeglądaj szczegółowy log komunikacji UCI.</p></article>
+        <article class="project-detail-card"><h3 data-i18n="analyzerCard4Title">PGN i analiza partii</h3><p data-i18n="analyzerCard4">Otwieraj partie PGN, wybieraj pozycję do analizy lub analizuj całą partię, porównując rekomendacje silnika z ruchami zapisanymi w notacji.</p></article>
+        <article class="project-detail-card"><h3 data-i18n="analyzerCard5Title">Gra z silnikiem i Lichess</h3><p data-i18n="analyzerCard5">Rozgrywaj partie lokalnie z wybranym silnikiem albo korzystaj z integracji Lichess Bot API. Funkcja botów wymaga konta typu BOT i tokena z uprawnieniem bot:play.</p></article>
+        <article class="project-detail-card"><h3 data-i18n="analyzerCard6Title">Ocena pozycji na żywo</h3><p data-i18n="analyzerCard6">W oknie partii Lichess widoczna jest skala przewagi, ocena silnika z perspektywy białych i orientacyjne procentowe szanse obu stron. Procenty są przybliżeniem, nie prognozą wyniku.</p></article>
+        <article class="project-detail-card"><h3 data-i18n="analyzerCard7Title">Książki i ustawienia wyglądu</h3><p data-i18n="analyzerCard7">Program odczytuje książki BIN w formacie Polyglot. Pliki CTG przekazuje do silnika tylko wtedy, gdy silnik obsługuje odpowiednią opcję UCI. Można personalizować motyw, kolory pól, bierki, obramowania i ich rozmiar.</p></article>
+        <article class="project-detail-card"><h3 data-i18n="analyzerCard8Title">Dwa języki i praca na Windows</h3><p data-i18n="analyzerCard8">Interfejs obsługuje polski i angielski. Pakiet zawiera bibliotekę python-chess; uruchomienie z pliku BAT wymaga Python 3 dla Windows z Tkinterem.</p></article>
+      </div>
+      <p class="project-note" data-i18n="analyzerAccuracyNote">Ważne: Analyzer współpracuje z wybranymi silnikami UCI — nie jest samodzielnym silnikiem szachowym. Zakres obsługiwanych opcji zależy także od konkretnego silnika.</p>
+      <div class="analyzer-actions">
+        <a class="analyzer-btn primary" href="https://mega.nz/fm/gj4RDTZS" target="_blank" rel="noopener noreferrer">Open MEGA location ↗</a>
+        <a class="analyzer-btn secondary" href="#downloads">Explore engine downloads ↓</a>
+      </div>
+      <p class="project-note">Access note: this address opens the MEGA file manager. It is not yet verified as a public download link, so visitors may need to sign in or have access to the folder. For public downloads, replace it with a MEGA shared-folder link (mega.nz/folder/…#key).</p>
+    </div>
+  </div>
+</section>
+
     <section id="features" class="features">
-        <h2>Key Features</h2>
+        <h2 data-i18n="featuresTitle">Key Features</h2>
+        <p data-i18n="featuresIntro">The following points summarize the capabilities and resources currently described on this project website.</p>
         <ul>
             <li>UCI engine with MultiPV, Syzygy tablebases and flexible options.</li>
             <li>Support for modern hardware (AVX2 builds, multi-threading, large hash).</li>
@@ -1382,47 +1573,48 @@ img:focus, img:active {
     </section>
 
     <section id="downloads" class="downloads">
-        <h2>Downloads</h2>
+        <h2 data-i18n="downloadsTitle">Downloads</h2>
         <p>Select the build that matches your system:</p>
 
-        <div class="downloads-row">
-            <div class="downloads-left">
-
-                <a href="https://mega.nz/folder/M3A3QLrR#ewQZRRHgsWpyJLuClE8aSA" target="_blank">
-                    PREDATOR_x64 AVX2
-                </a>
-
-                <a href="https://mega.nz/folder/UrgnDLiI#NVMuK7NKztxWgJdW9gU-Og" target="_blank">
-                    PREDATOR_x64 BMI2
-                </a>
-
-                <a href="https://mega.nz/folder/hignGY7B#wRbCsbjEjCbC2uLpKvgwNQ" target="_blank">
-                    Privat Engine
-                </a>
-
-                <a href="https://mega.nz/folder/JmBEWJSA#rOo5E9CAR-ixUA2WR5IWmA" target="_blank">
-                    Source Code
-                </a>
-
+        <div class="downloads-layout">
+            <div class="downloads-panel">
+                <h3 class="downloads-group-title">Silniki i pliki projektu</h3>
+                <div class="downloads-left">
+                    <a href="https://mega.nz/folder/M3A3QLrR#ewQZRRHgsWpyJLuClE8aSA" target="_blank" rel="noopener noreferrer">
+                        PREDATOR_x64 AVX2
+                    </a>
+                    <a href="https://mega.nz/folder/UrgnDLiI#NVMuK7NKztxWgJdW9gU-Og" target="_blank" rel="noopener noreferrer">
+                        PREDATOR_x64 BMI2
+                    </a>
+                    <a href="https://mega.nz/folder/hignGY7B#wRbCsbjEjCbC2uLpKvgwNQ" target="_blank" rel="noopener noreferrer">
+                        Prywatny silnik
+                    </a>
+                    <a href="https://mega.nz/folder/JmBEWJSA#rOo5E9CAR-ixUA2WR5IWmA" target="_blank" rel="noopener noreferrer">
+                        Kod źródłowy
+                    </a>
+                </div>
             </div>
 
- <div class="downloads-right">
-  <a href="https://github.com/Predator-engine/predator-website" target="_blank">
-    <video class="fire-video" autoplay loop muted playsinline>
-      <source src="Fire.mp4" type="video/mp4">
-    </video>
-  </a>
-</div>
-
- <a href="https://mega.nz/folder/MyhSxTKD#mmEEe174IlHM_pIxrt6w8Q" target="_blank">
-    <img src="book.png" alt="book logo" class="fire-logo">
-</a>
-
-<a href="https://mega.nz/folder/drJExTZR#GuhZ5rm9r0mo_c6iD6ZBKw" target="_blank">
-    <img src="book1.png" alt="book1 logo" class="fire-logo">
-</a>
-
-</div>
+            <div class="downloads-resources">
+                <h3 class="downloads-group-title">Materiały i książki</h3>
+                <div class="downloads-resource-grid">
+                    <a class="download-resource-card" href="https://github.com/Predator-engine/predator-website" target="_blank" rel="noopener noreferrer" aria-label="Otwórz repozytorium Predator Website">
+                        <video class="fire-video" autoplay loop muted playsinline aria-hidden="true">
+                            <source src="Fire.mp4" type="video/mp4">
+                        </video>
+                        <span>Projekt i repozytorium</span>
+                    </a>
+                    <a class="download-resource-card" href="https://mega.nz/folder/MyhSxTKD#mmEEe174IlHM_pIxrt6w8Q" target="_blank" rel="noopener noreferrer">
+                        <img src="book.png" alt="Książka szachowa CTG" class="fire-logo">
+                        <span>Książki CTG</span>
+                    </a>
+                    <a class="download-resource-card" href="https://mega.nz/folder/drJExTZR#GuhZ5rm9r0mo_c6iD6ZBKw" target="_blank" rel="noopener noreferrer">
+                        <img src="book1.png" alt="Książka szachowa BIN" class="fire-logo">
+                        <span>Książki BIN</span>
+                    </a>
+                </div>
+            </div>
+        </div>
       
     </section>
 
@@ -1438,111 +1630,40 @@ img:focus, img:active {
         </div>
     </section>
 
-    <section id="screens">
-        <h2>This engine knows no mercy & Blitz</h2>
-        <p>Official Chess Engine - SOLIDOR</p>
-        <p>This is how you defeat defeat.</p>
-
-        <!-- SOLIDOR LOGO — NEON PRESENTATION -->
-        <div style="margin: 30px 0; text-align: left;">
-    <img src="SOLIDOR.png" alt="SOLIDOR Logo"
-         style="
-            max-width: 304px;
-            height: auto;
-            border-radius: 14px;
-            filter:
-                brightness(1.35)
-                contrast(1.25)
-                saturate(1.4)
-                drop-shadow(0 0 18px #5fd0ff)
-                drop-shadow(0 0 35px #1b8cff)
-                drop-shadow(0 0 55px #005eff);
-            animation: glowPulse 3s ease-in-out infinite, fadeInSoft 1s ease-out;
-         ">
-</div>
-    <!-- EXTRA BUTTON: SOLIDOR_x64 — 32_bit -->
-<div style="margin-top: -14px; text-align: left;">
-    <a href="https://mega.nz/folder/dvJlhDDD#hZix25OrGPat-FbhvyjKgw" 
-       target="_blank" 
-       class="solidor-btn solidor-hover"
-       style="
-            display: inline-block;
-            margin: 8px 10px 8px 0;
-            padding: 10px 18px;
-            border-radius: 6px;
-            background: radial-gradient(circle at top, #24345a 0, #141a2b 60%);
-            color: #f5f5f5;
-            text-decoration: none;
-            font-size: 0.95rem;
-            border: 1px solid rgba(95,208,255,0.7);
-            box-shadow:
-                0 0 10px rgba(27,140,255,0.4),
-                0 0 18px rgba(0,0,0,0.9);
-            transition: transform 0.15s ease-out,
-                        box-shadow 0.15s ease-out,
-                        background 0.15s ease-out;
-       ">
-        SOLIDOR_x64 — 32_bit
-    </a>
-</div>
-
-     <img src="Copilot.png"
-         alt="Copilot chess AI"
-         style="
-            width:180px;
-            margin-bottom:-20px;
-            filter:
-                drop-shadow(0 0 18px #66b3ff)
-                drop-shadow(0 0 32px #1b8cff)
-                drop-shadow(0 0 55px #005eff);
-         ">
-</div>
-
-<!-- BUTTON: Copilot_x64 — 32_bit -->
-<div style="margin-top: 25px; text-align: left; margin-left: 5px;">
-    <a href="https://mega.nz/folder/N641BSAA#sxtH78hqtjNW4QtTozxhuQ"
-       target="_blank"
-       class="solidor-btn solidor-hover"
-       style="
-            display: inline-block;
-            margin: 8px 10px 8px 0;
-            padding: 10px 18px;
-            border-radius: 6px;
-            background: radial-gradient(circle at top, #24345a 0, #141a2b 60%);
-            color: #f5f5f5;
-            text-decoration: none;
-            font-size: 0.95rem;
-            border: 1px solid rgba(95,208,255,0.7);
-            box-shadow:
-                0 0 10px rgba(27,140,255,0.4),
-                0 0 18px rgba(0,0,0,0.9);
-            transition: transform 0.15s ease-out,
-                        box-shadow 0.15s ease-out,
-                        background 0.15s ease-out;
-       ">
-        Copilot_x64 — 32_bit
-    </a>
-</div>
-
-<div style="
-    margin-top: 10px;
-    text-align: left;
-    margin-left: 5px;
-    color: #ffffff;
-    font-family: 'Segoe UI', sans-serif;
-    font-size: 0.95rem;
-    opacity: 0.92;
-">
-    Official Chess Engine - Copilot_AI - Master Edition<br>
-    Designed for precision. Forged for dominance. Trusted by champions.
-</div>
-
-
-        <div class="screenshot"></div>
+    <section id="screens" class="ecosystem-showcase" aria-labelledby="ecosystem-title">
+        <h2 id="ecosystem-title" data-i18n="ecosystemTitle">No mercy on the chessboard — SOLIDOR & Copilot</h2>
+        <p class="ecosystem-lead" data-i18n="ecosystemLead">Two separate engine projects, each with its own identity and download area. This section brings them together as part of the wider chess workshop while keeping their packages and project information distinct.</p>
+        <div class="ecosystem-cards">
+          <article class="ecosystem-card">
+            <img src="SOLIDOR.png" alt="SOLIDOR chess engine logo" loading="lazy">
+            <h3>SOLIDOR</h3>
+            <p data-i18n="solidorDesc">Official SOLIDOR chess engine project. Explore the available build and its dedicated download package.</p>
+            <a href="https://mega.nz/folder/dvJlhDDD#hZix25OrGPat-FbhvyjKgw" target="_blank" rel="noopener noreferrer" class="solidor-btn">SOLIDOR_x64 — 32_bit ↗</a>
+          </article>
+          <article class="ecosystem-card">
+            <img src="Copilot.png" alt="Copilot chess engine logo" loading="lazy">
+            <h3>Copilot</h3>
+            <p data-i18n="copilotDesc">Copilot chess engine project, presented alongside SOLIDOR with a separate download package.</p>
+            <a href="https://mega.nz/folder/N641BSAA#sxtH78hqtjNW4QtTozxhuQ" target="_blank" rel="noopener noreferrer" class="solidor-btn">Copilot_x64 — 32_bit ↗</a>
+          </article>
+        </div>
+        <p class="ecosystem-lead" style="margin:22px auto 0" data-i18n="ecosystemTagline">No mercy on the board. Precision in analysis. A project built around the endless challenge of computer chess.</p>
     </section>
 
+   <section id="roadmap" class="project-roadmap">
+     <div class="analyzer-kicker" data-i18n="roadmapKicker">WHAT COMES NEXT</div>
+     <h2 data-i18n="roadmapTitle">Current work and future directions</h2>
+     <p data-i18n="roadmapIntro">This website is both a portfolio and a development journal. It documents the projects already presented here, explains how they fit together and shares the direction in which the author hopes to take them. The roadmap is intentionally transparent: planned ideas are labelled as future work, not presented as features that have already shipped.</p>
+     <div class="project-detail-grid">
+       <article class="project-detail-card"><h3 data-i18n="roadmap1Title">PREDATOR development</h3><p data-i18n="roadmap1">Make releases easier to understand: maintain a clear version history, explain AVX2 and BMI2 hardware requirements, publish setup guidance and collect structured feedback from testers. A useful next step is a repeatable benchmark record so users can compare results on known hardware.</p></article>
+       <article class="project-detail-card"><h3 data-i18n="roadmap2Title">EPD Analyzer documentation</h3><p data-i18n="roadmap2">Build a proper Analyzer knowledge base: installation notes, a guided first session, annotated screenshots, sample EPD files, explanations of the workflow and a verified feature list. Later, the page could include practical examples showing how a chess position moves from an EPD record into an analysis session.</p></article>
+       <article class="project-detail-card"><h3 data-i18n="roadmap3Title">SOLIDOR and Copilot projects</h3><p data-i18n="roadmap3">Give each project a clear profile: purpose, available builds, requirements, release notes and support resources. Keep SOLIDOR and Copilot distinct, and publish new technical details only when they are confirmed against the relevant version.</p></article>
+       <article class="project-detail-card"><h3 data-i18n="roadmap4Title">Chess community and knowledge</h3><p data-i18n="roadmap4">Turn the forum into the human heart of the ecosystem: welcome players and developers from every country, invite member-led topics, share annotated games and positions, compare engine experiences, discuss discoveries and make room for respectful disagreement. The community should shape its own conversations rather than follow a fixed agenda.</p></article>
+     </div>
+   </section>
+
    <section id="credits" class="credits-text">
-        <h2>Credits & License</h2>
+        <h2 data-i18n="creditsTitle">Credits & License</h2>
 
         <p>
             PREDATOR / SOLIDOR / Copilot_AI is based on the Stockfish family and distributed under the
@@ -1552,7 +1673,7 @@ img:focus, img:active {
 
         <p>
             Forum:
-            <a href="https://solidor.forumpolish.com" target="_blank">
+            <a href="https://solidor.forumpolish.com" target="_blank" rel="noopener noreferrer">
                 solidor.forumpolish.com
             </a><br>
             <span style="color:#c0c7e0;">Full technical documentation is available on the forum.</span>
@@ -1562,7 +1683,7 @@ img:focus, img:active {
             Author: Eugeniusz Olesinski<br>
             Contact: <a href="mailto:eolesinski70@gmail.com">eolesinski70@gmail.com</a><br>
             Facebook:
-            <a href="https://www.facebook.com/profile.php?id=100091875674531" target="_blank">
+            <a href="https://www.facebook.com/profile.php?id=100091875674531" target="_blank" rel="noopener noreferrer">
                 Visit my Facebook profile
             </a>
         </p>
@@ -1634,11 +1755,32 @@ img:focus, img:active {
     </p>
 </section>
 
+<section id="forum" class="analyzer-section" aria-labelledby="forum-title" style="margin-top:42px;">
+  <div class="analyzer-grid">
+    <div style="text-align:center;padding:20px;">
+      <div aria-hidden="true" style="font-size:clamp(5rem,12vw,8rem);line-height:1;text-shadow:0 0 28px rgba(95,208,255,.55);">♟</div>
+      <div class="analyzer-kicker">SOLIDOR COMMUNITY</div>
+    </div>
+    <div>
+      <div class="analyzer-kicker">COMMUNITY • FORUM • DISCUSSION</div>
+      <h2 id="forum-title">SOLIDOR Chess Forum</h2>
+      <p data-i18n="forumIntro"><strong>Szachiści z całego świata są mile widziani!</strong> Forum SOLIDOR jest otwarte dla graczy, autorów silników, testerów, kolekcjonerów wiedzy szachowej i wszystkich osób ciekawych królewskiej gry. Możesz zaproponować własny temat, podzielić się pomysłem, analizą, ciekawostką, odkryciem, pytaniem lub opinią.</p>
+      <p data-i18n="forumTopics">Rozmawiajmy o całym świecie szachów: turniejach i testowaniu silników, teorii debiutów, końcówkach, komentowanych partiach, pozycjach EPD, książkach debiutowych, programach szachowych, sprzęcie i wydajności, programowaniu, historycznych pojedynkach, słynnych studiach, nietypowych zasadach, zapomnianych szachistach i zaskakujących ciekawostkach. Zachęcamy do rozpoczynania dyskusji, zadawania trudnych pytań, kulturalnego podważania pomysłów i dzielenia się wartościowymi materiałami. Mile widziane są zarówno pytania początkujących, jak i specjalistyczne analizy.</p>
+      <p data-i18n="forumLanguage">Forum jest międzynarodowe z założenia. Zapraszamy osoby z każdego kraju, posługujące się różnymi językami i reprezentujące każdy poziom gry. Wspólnymi językami mogą być polski i angielski; jeśli publikujesz w innym języku, dodaj — jeśli możesz — krótkie streszczenie, aby więcej osób mogło włączyć się do rozmowy. Bądźmy ciekawi świata, dzielmy się wiedzą i szanujmy odmienne spojrzenia.</p>
+      <div class="forum-links">
+        <a class="analyzer-action" href="https://solidor.forumpolish.com/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:12px;background:linear-gradient(100deg,#0877c9,#1746a2);color:#fff;font-weight:800;text-decoration:none;border:1px solid rgba(114,217,255,.65);">WEJDŹ NA FORUM SOLIDOR ↗</a>
+        <a href="https://solidor.forumpolish.com/" target="_blank" rel="noopener noreferrer" class="forum-url">solidor.forumpolish.com</a>
+      </div>
+      <p style="font-size:.9rem;margin-top:14px;color:#9fb4cc;">Forum otwiera się w nowej karcie. Logowanie, rejestracja i publikowanie postów odbywają się bezpośrednio na forum.</p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
 <br>
-    © 2026 Predator / SOLIDOR Chess Engine — GPL licensed.
+    © 2026 Predator / SOLIDOR Chess Projects. License terms apply to each distributed component; see the included license files.
 </footer>
 
 <!-- MUSIC BUTTON -->
@@ -1694,5 +1836,264 @@ updateClock();
 
 <script src="counter.js" defer></script>
 
-    </body>
+    
+<script>
+(function () {
+  const translations = {
+    pl: {
+      creatorSignature:'Autor projektów szachowych PREDATOR, SOLIDOR i PREDATOR EPD ANALYZER oraz książek szachowych poświęconych praktycznej pracy z programami takimi jak Fritz, Rebel i Banksia — Eugeniusz Olesiński', navAbout:'O projekcie', navDownloads:'PREDATOR — pobieranie', navAnalyzer:'EPD Analyzer', navSolidor:'SOLIDOR i Copilot', navContact:'Kontakt i licencja', manifestoKicker:'NIEZALEŻNY ROZWÓJ SZACHOWY · POMYSŁY ZMIENIANE W PROJEKTY', manifestoTitle:'Więcej niż silniki. Pracownia szachowych pomysłów.', manifestoLead:'PREDATOR, SOLIDOR i EPD Analyzer to różne części jednej osobistej drogi przez szachy komputerowe: tworzenie, testowanie, badanie pozycji, udostępnianie materiałów i uczenie się od innych pasjonatów.', manifestoBuildTitle:'Rozwijaj i doskonal', manifestoBuild:'Projekty silnikowe mają własną tożsamość, pliki do pobrania i materiały pomocnicze. Kolejnym krokiem będzie czytelniejsza historia wydań, notatki techniczne i powtarzalne testy.', manifestoStudyTitle:'Badaj pozycję', manifestoStudy:'EPD Analyzer otrzymuje własne miejsce do pracy z pozycjami EPD. Dokumentacja będzie rozwijana na podstawie potwierdzonych funkcji, rzeczywistych zrzutów ekranu i praktycznych przykładów.', manifestoShareTitle:'Otwórzmy rozmowę', manifestoShare:'Forum SOLIDOR zaprasza szachistów z całego świata do wymiany analiz, odkryć, pytań i pomysłów. Społeczność jest częścią projektu, a nie dodatkiem na końcu.', manifestoSignoff:'Niezależny charakter. Praktyczna technologia szachowa. Otwarte zaproszenie dla globalnej społeczności szachowej.',
+      hubIntro:'Niezależna pracownia technologii szachowej: silniki, narzędzia analityczne i międzynarodowa społeczność. Poznaj projekty, śledź ich rozwój i dołącz do rozmowy.',
+      hubPredator:'Projekt silnika szachowego UCI z wersjami i materiałami dla nowoczesnego sprzętu.',
+      hubSolidor:'Osobny projekt silnika z własną identyfikacją i sekcją pobierania.',
+      hubAnalyzer:'Narzędzie do analizy pozycji EPD, które w tym projekcie zastępuje dotychczasowy program Banksia.',
+      hubExplore:'Poznaj projekt →', aboutTitle:'O Predatorze', analyzerTitle:'PREDATOR EPD ANALYZER', analyzerDesc:'Predator EPD Analyzer to osobny projekt przeznaczony do pracy z pozycjami szachowymi zapisanymi w formacie EPD. W obecnym sposobie pracy autora zastępuje Banksia w tym konkretnym obszarze. To ważny krok w kierunku spójnego zestawu narzędzi Predator: zamiast korzystać w tym procesie z oddzielnego programu, projekt otrzymuje własne narzędzie, miejsce na stronie i kierunek dalszego rozwoju dokumentacji. Analyzer jest rozwijanym projektem, dlatego jego dokładne funkcje powinny być opisywane na podstawie rzeczywistej wersji programu i potwierdzonej instrukcji.', analyzerPoint1:'♟ Analiza pozycji EPD', analyzerPoint2:'⚙ Zastępuje Banksia w tym sposobie pracy',analyzerCard1Title:'Laboratorium FEN / EPD', analyzerCard1:'Wklej wiele pozycji, wczytuj pliki FEN, EPD i TXT albo buduj pozycję w edytorze planszy. Program pomija nieprawidłowe wiersze podczas importu obsługiwanych plików.',
+      analyzerCard2Title:'Do trzech silników UCI', analyzerCard2:'Wskaż od jednego do trzech silników UCI. Analizują pozycje kolejno, a wyniki można porównać według ruchu, oceny, głębokości, liczby węzłów i czasu.',
+      analyzerCard3Title:'Raporty i eksport', analyzerCard3:'Twórz raport porównawczy, eksportuj tabelę do CSV, zapisuj tekstowy przebieg analizy i przeglądaj szczegółowy log komunikacji UCI.',
+      analyzerCard4Title:'PGN i analiza partii', analyzerCard4:'Otwieraj partie PGN, wybieraj pozycję do analizy lub analizuj całą partię, porównując rekomendacje silnika z ruchami zapisanymi w notacji.',
+      analyzerCard5Title:'Gra z silnikiem i Lichess', analyzerCard5:'Rozgrywaj partie lokalnie z wybranym silnikiem albo korzystaj z integracji Lichess Bot API. Funkcja botów wymaga konta typu BOT i tokena z uprawnieniem bot:play.',
+      analyzerCard6Title:'Ocena pozycji na żywo', analyzerCard6:'W oknie partii Lichess widoczna jest skala przewagi, ocena silnika z perspektywy białych i orientacyjne procentowe szanse obu stron. Procenty są przybliżeniem, nie prognozą wyniku.',
+      analyzerCard7Title:'Książki i ustawienia wyglądu', analyzerCard7:'Program odczytuje książki BIN w formacie Polyglot. Pliki CTG przekazuje do silnika tylko wtedy, gdy silnik obsługuje odpowiednią opcję UCI. Można personalizować motyw, kolory pól, bierki, obramowania i ich rozmiar.',
+      analyzerCard8Title:'Dwa języki i praca na Windows', analyzerCard8:'Interfejs obsługuje polski i angielski. Pakiet zawiera bibliotekę python-chess; uruchomienie z pliku BAT wymaga Python 3 dla Windows z Tkinterem.',
+      analyzerAccuracyNote:'Ważne: Analyzer współpracuje z wybranymi silnikami UCI — nie jest samodzielnym silnikiem szachowym. Zakres obsługiwanych opcji zależy także od konkretnego silnika.',
+       ecosystemTitle:'Na szachownicy nie ma litości — SOLIDOR i Copilot', ecosystemLead:'Dwa odrębne projekty silnikowe, każdy z własną identyfikacją i sekcją pobierania. Wspólna prezentacja pokazuje je jako część większej pracowni szachowej, zachowując osobne pakiety i informacje o każdym projekcie.', solidorDesc:'Oficjalny projekt silnika szachowego SOLIDOR. Zobacz dostępne wydanie i przejdź do dedykowanego pakietu.', copilotDesc:'Projekt silnika szachowego Copilot, prezentowany obok SOLIDOR z osobnym pakietem do pobrania.', ecosystemTagline:'Na szachownicy nie ma litości. W analizie liczy się precyzja. Projekt powstał z fascynacji niekończącym się wyzwaniem, jakim są szachy komputerowe.', featuresTitle:'Najważniejsze funkcje', downloadsTitle:'Pobieranie', creditsTitle:'Autorzy i licencja', aiTitle:'WSPÓŁPRACOWNICY AI',
+      aboutIntro:'PREDATOR to flagowy projekt silnika szachowego rozwijany przez Eugeniusza Olesińskiego. Łączy rozpoznawalny charakter gry, wydania silnika zgodne z UCI, kompilacje dostosowane do możliwości sprzętu oraz materiały szachowe. To niezależny projekt rozwijany w praktyce: łączy pracę nad silnikiem, testowanie, zasoby debiutowe i opinie miłośników szachów komputerowych. Jego ambicją jest nie tylko udostępnianie programu, lecz także stworzenie czytelnego miejsca dla projektu i osób zainteresowanych jego rozwojem.',
+      predDetail1Title:'Silnik i kompatybilność', predDetail1:'Na stronie udostępniono osobne pakiety x64 AVX2 i BMI2. Lista funkcji wymienia także obsługę UCI, MultiPV, tablic Syzygy, wielowątkowość i konfigurowalny rozmiar hash.',
+      predDetail2Title:'Przygotowanie i materiały', predDetail2:'Projekt udostępnia odnośniki do materiałów książek debiutowych, w tym CTG i Polyglot/BIN, a także dostęp do kodu źródłowego i prezentacji wideo.',
+      predDetail3Title:'Filozofia projektu', predDetail3:'Tożsamość PREDATORA podkreśla aktywną, bezkompromisową grę. Celem jest dostarczenie użytkownikom silnika rozpoznawalnego projektu z czytelnymi sekcjami pobierania i materiałami pomocniczymi.',
+      analyzerDetail:'EPD to tekstowy format zapisu pozycji szachowych i powiązanych z nimi danych. Ta strona przedstawia Analyzer jako środowisko projektu do pracy z EPD. Szczegółowa lista funkcji, obsługiwanych poleceń, możliwości przetwarzania wsadowego i zrzuty ekranu zostaną dodane po udostępnieniu wersji programu lub instrukcji.',
+      featuresIntro:'Poniższe punkty podsumowują możliwości i zasoby opisane obecnie na tej stronie projektu.',
+      roadmapKicker:'CO DALEJ', roadmapTitle:'Obecne prace i dalsze kierunki rozwoju', roadmapIntro:'Ta witryna jest jednocześnie portfolio i dziennikiem rozwoju. Dokumentuje projekty, które już tu prezentujemy, wyjaśnia ich wzajemne powiązania i pokazuje kierunek, w którym autor chce je rozwijać. Plan rozwoju jest celowo przejrzysty: pomysły na przyszłość są oznaczone jako plany, a nie przedstawiane jako funkcje już dostępne.',
+      roadmap1Title:'Rozwój PREDATORA', roadmap1:'Ułatwić korzystanie z wydań: prowadzić czytelną historię wersji, wyjaśnić wymagania AVX2 i BMI2, przygotować instrukcję konfiguracji i zbierać uporządkowane opinie testerów. Kolejnym krokiem może być powtarzalny rejestr benchmarków, aby porównywać wyniki na opisanym sprzęcie.',
+      roadmap2Title:'Dokumentacja EPD Analyzer', roadmap2:'Stworzyć bazę wiedzy o Analyzerze: opis instalacji, pierwsze uruchomienie krok po kroku, zrzuty ekranu z objaśnieniami, przykładowe pliki EPD, opis procesu pracy i potwierdzoną listę funkcji. W dalszej kolejności warto pokazać praktyczny przykład przejścia od zapisu pozycji EPD do sesji analitycznej.',
+      roadmap3Title:'Projekty SOLIDOR i Copilot', roadmap3:'Nadać każdemu projektowi czytelny profil: przeznaczenie, dostępne wydania, wymagania, historię zmian i materiały pomocnicze. Zachować odrębność SOLIDOR i Copilot, a nowe informacje techniczne publikować po ich potwierdzeniu dla konkretnej wersji.',
+      roadmap4Title:'Społeczność i wiedza szachowa', roadmap4:'Rozwijać forum jako serce społeczności całego ekosystemu: zapraszać graczy i twórców z każdego kraju, zachęcać do proponowania własnych tematów, publikowania analiz i pozycji, wymiany doświadczeń z silnikami oraz dzielenia się odkryciami. Społeczność powinna sama kształtować rozmowy, a nie podążać za sztywnym programem.',
+      forumIntro:'Na Forum SOLIDOR mile widziani są szachiści z każdego zakątka świata. Niezależnie od tego, czy grasz dla przyjemności, studiujesz debiuty, testujesz silniki, tworzysz oprogramowanie szachowe, czy po prostu interesujesz się historią i tajemnicami królewskiej gry — jest tu miejsce na Twój głos. Przynieś własny temat: nowy pomysł, trudną pozycję, skomentowaną partię, zaskakującą statystykę, szachową historię, pytanie techniczne lub odkrycie, o którym warto porozmawiać. To przestrzeń społeczności, a nie jednostronna tablica ogłoszeń.',
+      forumTopics:'Rozmawiajmy o całym świecie szachów: turniejach i testowaniu silników, teorii debiutów, końcówkach, komentowanych partiach, pozycjach EPD, książkach debiutowych, programach szachowych, sprzęcie i wydajności, programowaniu, historycznych pojedynkach, słynnych studiach, nietypowych zasadach, zapomnianych szachistach i zaskakujących ciekawostkach. Zachęcamy do rozpoczynania dyskusji, zadawania trudnych pytań, kulturalnego podważania pomysłów i dzielenia się wartościowymi materiałami. Mile widziane są zarówno pytania początkujących, jak i specjalistyczne analizy.',
+      forumLanguage:'Forum jest międzynarodowe z założenia. Zapraszamy osoby z każdego kraju, posługujące się różnymi językami i reprezentujące każdy poziom gry. Wspólnymi językami mogą być polski i angielski; jeśli publikujesz w innym języku, dodaj — jeśli możesz — krótkie streszczenie, aby więcej osób mogło włączyć się do rozmowy. Bądźmy ciekawi świata, dzielmy się wiedzą i szanujmy odmienne spojrzenia.'
+    },
+    en: {
+      creatorSignature:'Creator of the PREDATOR, SOLIDOR and PREDATOR EPD ANALYZER chess projects, and author of chess books about practical work with software such as Fritz, Rebel and Banksia — Eugeniusz Olesiński', navAbout:'About', navDownloads:'PREDATOR downloads', navAnalyzer:'EPD Analyzer', navSolidor:'SOLIDOR & Copilot', navContact:'Contact & license', manifestoKicker:'INDEPENDENT CHESS DEVELOPMENT · IDEAS INTO PROJECTS', manifestoTitle:'More than engines. A workshop for chess ideas.', manifestoLead:'PREDATOR, SOLIDOR and the EPD Analyzer are different parts of one personal journey through computer chess: building, testing, studying positions, sharing resources and learning from other enthusiasts.', manifestoBuildTitle:'Develop and refine', manifestoBuild:'Engine projects are presented with their own identities, downloads and supporting material. The next step is clearer release history, technical notes and repeatable testing.', manifestoStudyTitle:'Study the position', manifestoStudy:'The EPD Analyzer gives the project a dedicated place for EPD-based work. Its documentation will grow around verified features, real screenshots and practical examples.', manifestoShareTitle:'Open the conversation', manifestoShare:'The SOLIDOR forum invites chess players worldwide to exchange analysis, discoveries, questions and ideas. The community is part of the project, not an afterthought.', manifestoSignoff:'Independent spirit. Practical chess technology. An open invitation to the global chess community.',
+      hubIntro:'An independent chess-technology workshop: engines, analysis tools and an international community. Explore the projects, follow their development and join the conversation.',
+      hubPredator:'A UCI chess engine project with builds and resources for modern hardware.',
+      hubSolidor:'A separate engine project with its own identity and download area.',
+      hubAnalyzer:'An EPD-position analysis tool that replaces the previously used Banksia program in this project workflow.',
+      hubExplore:'Explore project →', aboutTitle:'About Predator', analyzerTitle:'PREDATOR EPD ANALYZER', analyzerDesc:'Predator EPD Analyzer is the EPD-position analysis tool in the PREDATOR ecosystem. In this project workflow, it now takes the place previously served by Banksia, bringing EPD work into a dedicated Predator tool. Use the button below to open the program location.', analyzerPoint1:'♟ EPD position analysis', analyzerPoint2:'⚙ Replaces Banksia in this workflow',analyzerCard1Title:'FEN / EPD workspace', analyzerCard1:'Paste multiple positions, load FEN, EPD and TXT files, or build a position in the board editor. Invalid lines are skipped when importing supported files.',
+      analyzerCard2Title:'Up to three UCI engines', analyzerCard2:'Select one to three UCI engines. Positions are analysed in sequence, and results can be compared by best move, score, depth, node count and time.',
+      analyzerCard3Title:'Reports and export', analyzerCard3:'Create comparison reports, export tables to CSV, save text analysis logs and inspect detailed UCI communication logs.',
+      analyzerCard4Title:'PGN and game analysis', analyzerCard4:'Open PGN games, select a position for analysis or analyse the entire game, comparing engine recommendations with moves recorded in the notation.',
+      analyzerCard5Title:'Play against an engine and Lichess', analyzerCard5:'Play locally against a selected engine or use the Lichess Bot API integration. Bot functionality requires a BOT account and a token with the bot:play permission.',
+      analyzerCard6Title:'Live position evaluation', analyzerCard6:'The Lichess game window displays an advantage bar, the engine score from White’s perspective and approximate winning chances for both sides. Percentages are estimates, not predictions.',
+      analyzerCard7Title:'Opening books and appearance', analyzerCard7:'The program reads BIN books in Polyglot format. CTG files are passed to an engine only if it supports the relevant UCI option. Users can customize the theme, board and piece colours, outlines and piece size.',
+      analyzerCard8Title:'Two languages and Windows workflow', analyzerCard8:'The interface supports Polish and English. The package includes python-chess; launching with the BAT file requires Python 3 for Windows with Tkinter.',
+      analyzerAccuracyNote:'Important: Analyzer works with selected UCI engines — it is not a chess engine by itself. Available options also depend on the selected engine.',
+       ecosystemTitle:'No mercy on the chessboard — SOLIDOR & Copilot', ecosystemLead:'Two separate engine projects, each with its own identity and download area. This section brings them together as part of the wider chess workshop while keeping their packages and project information distinct.', solidorDesc:'Official SOLIDOR chess engine project. Explore the available build and its dedicated download package.', copilotDesc:'Copilot chess engine project, presented alongside SOLIDOR with a separate download package.', ecosystemTagline:'No mercy on the board. Precision in analysis. A project built around the endless challenge of computer chess.', featuresTitle:'Key Features', downloadsTitle:'Downloads', creditsTitle:'Credits & License', aiTitle:'AI COLLABORATORS',
+      aboutIntro:'PREDATOR is the main chess-engine project created by Eugeniusz Olesiński. It is presented as a UCI-compatible engine focused on dynamic, tactical play, with builds prepared for modern PCs. The project brings together engine releases, opening-book resources, video material and a dedicated community space.',
+      predDetail1Title:'Engine and compatibility', predDetail1:'The website provides separate x64 AVX2 and BMI2 packages. Its feature list also mentions UCI operation, MultiPV, Syzygy tablebases, multi-threading and configurable hash size.',
+      predDetail2Title:'Preparation and resources', predDetail2:'The project links opening-book resources, including CTG and Polyglot/BIN materials, alongside source-code access and a video presentation.',
+      predDetail3Title:'Project philosophy', predDetail3:'The PREDATOR identity emphasizes active, uncompromising chess. The aim is to give engine users a recognizable project with clear downloads and supporting materials.',
+      analyzerDetail:'EPD is a text-based format for storing chess positions and related position data. This page introduces Analyzer as the project workspace for EPD. Detailed feature claims, supported commands, batch-processing options and screenshots will be added after the program build or manual is published.',
+      featuresIntro:'The following points summarize the capabilities and resources currently described on this project website.',
+      roadmapKicker:'WHAT COMES NEXT', roadmapTitle:'Current work and future directions', roadmapIntro:'This site is also a project journal: it records what has already been created and outlines areas the author would like to develop. The items below are plans, not promises of released features.',
+      roadmap1Title:'PREDATOR development', roadmap1:'Make releases easier to understand: maintain a clear version history, explain AVX2 and BMI2 hardware requirements, publish setup guidance and collect structured feedback from testers. A useful next step is a repeatable benchmark record so users can compare results on known hardware.',
+      roadmap2Title:'EPD Analyzer documentation', roadmap2:'Build a proper Analyzer knowledge base: installation notes, a guided first session, annotated screenshots, sample EPD files, explanations of the workflow and a verified feature list. Later, the page could include practical examples showing how a chess position moves from an EPD record into an analysis session.',
+      roadmap3Title:'SOLIDOR and Copilot projects', roadmap3:'Give each project a clear profile: purpose, available builds, requirements, release notes and support resources. Keep SOLIDOR and Copilot distinct, and publish new technical details only when they are confirmed against the relevant version.',
+      roadmap4Title:'Chess community and knowledge', roadmap4:'Turn the forum into the human heart of the ecosystem: welcome players and developers from every country, invite member-led topics, share annotated games and positions, compare engine experiences, discuss discoveries and make room for respectful disagreement. The community should shape its own conversations rather than follow a fixed agenda.',
+      forumIntro:'Chess players from every corner of the world are welcome at SOLIDOR Chess Forum. Whether you play for fun, study openings, test engines, write chess software or simply enjoy the history and mysteries of the game, there is room for your voice. Bring your own subject: a fresh idea, a difficult position, an annotated game, a surprising statistic, a chess story, a technical question or a discovery you would like to discuss. This is a community space, not a one-way noticeboard.',
+      forumTopics:'Explore the full spectrum of chess: engine tournaments and testing, opening theory, endgames, annotated games, EPD positions, opening books, chess GUIs and software, hardware and performance, programming, historical matches, famous studies, unusual rules, forgotten players and surprising chess curiosities. Members are encouraged to start discussions, ask difficult questions, challenge ideas respectfully and share useful resources. Beginner questions and specialist deep-dives are equally welcome.',
+      forumLanguage:'The forum is international by design. Members from every country, language and playing level are invited to contribute. Polish and English are useful common languages; if you post in another language, consider adding a short summary so more people can take part. Be curious, generous with knowledge and respectful of other viewpoints.'
+    }
+  };
+  function setLanguage(lang) {
+    const dict = translations[lang] || translations.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (Object.prototype.hasOwnProperty.call(dict, key)) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-lang]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
+    try { localStorage.setItem('predator-language', lang); } catch (e) { /* storage may be unavailable */ }
+  }
+  document.querySelectorAll('[data-lang]').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+  let initial = 'en';
+  try { const saved = localStorage.getItem('predator-language'); if (saved === 'pl' || saved === 'en') initial = saved; } catch (e) {}
+  setLanguage(initial);
+  // Add safe rel attributes to any external tab opened by the site.
+  document.querySelectorAll('a[target="_blank"]').forEach(a => { a.rel = 'noopener noreferrer'; });
+})();
+</script>
+
+</body>
 </html>
+
+<style id="predator-header-layout-fix">
+/* Stable hero layout: no absolutely positioned elements may cover the author text. */
+header {
+  display: grid !important;
+  grid-template-columns: minmax(130px, 1fr) minmax(0, 2.5fr) minmax(130px, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  justify-items: center;
+  column-gap: clamp(14px, 2.2vw, 34px);
+  row-gap: 18px;
+  padding: clamp(26px, 3vw, 42px) clamp(18px, 3vw, 48px) 30px;
+}
+header > a:first-child { grid-column: 1; grid-row: 1; position: static !important; display:flex; align-items:center; justify-content:center; width:100%; }
+header > .header-center { grid-column: 2; grid-row: 1; width:100%; min-width:0; padding:0 !important; text-align:center; }
+header > a:nth-of-type(2) { grid-column: 3; grid-row: 1; position:static !important; display:flex; align-items:center; justify-content:center; width:100%; }
+header img.logo-left, header img.logo-right { position:static !important; inset:auto !important; display:block; width:min(100%, 220px); max-width:220px; height:auto; margin:0 auto; }
+header .analyzer-action { position:static !important; grid-column:2; grid-row:2; display:flex; justify-content:center; align-items:center; width:100%; max-width:100%; margin:0; }
+header .database-access { display:inline-flex; align-items:center; justify-content:center; text-align:center; white-space:normal; max-width:100%; }
+.creator-photo-wrapper { width:100%; min-width:0; }
+.creator-signature { display:block; width:min(100%, 820px); max-width:100%; margin:12px auto 0 !important; padding:0 12px; box-sizing:border-box; line-height:1.65; text-align:center; text-wrap:balance; overflow-wrap:anywhere; }
+.copilot-partner { width:min(100%, 760px); max-width:100%; box-sizing:border-box; margin:22px auto 0 !important; }
+.ai-partner-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+.ai-partner-card { min-width:0; box-sizing:border-box; }
+@media (max-width:760px) {
+  header { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto auto; gap:14px 12px; padding:24px 14px 22px; }
+  header > .header-center { grid-column:1 / -1; grid-row:1; }
+  header > a:first-child { grid-column:1; grid-row:2; }
+  header > a:nth-of-type(2) { grid-column:2; grid-row:2; }
+  header img.logo-left, header img.logo-right { width:min(100%, 145px); max-width:145px; }
+  header .analyzer-action { grid-column:1 / -1; grid-row:3; margin-top:4px; }
+  .creator-photo { width:min(62vw, 210px); }
+  .creator-signature { font-size:clamp(.9rem, 3.6vw, 1rem); padding:0 5px; }
+  .ai-partner-grid { grid-template-columns:1fr; }
+}
+
+    /* Downloads section: balanced two-column layout with aligned resource cards */
+    .downloads-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: clamp(18px, 2.4vw, 30px);
+        align-items: stretch;
+        margin-top: 22px;
+    }
+
+    .downloads-panel,
+    .downloads-resources {
+        min-width: 0;
+        padding: 18px;
+        border: 1px solid rgba(95, 208, 255, 0.18);
+        border-radius: 14px;
+        background: linear-gradient(145deg, rgba(15, 28, 49, 0.78), rgba(7, 14, 29, 0.82));
+    }
+
+    .downloads-group-title {
+        margin: 0 0 15px;
+        color: #dceaff;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+    }
+
+    .downloads-left {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+        gap: 12px;
+    }
+
+    .downloads-left a {
+        display: flex;
+        min-height: 52px;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 12px;
+        text-align: center;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .downloads-resource-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .downloads-resource-card {
+        display: flex;
+        min-width: 0;
+        min-height: 145px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 8px;
+        border: 1px solid rgba(95, 208, 255, 0.24);
+        border-radius: 12px;
+        background: rgba(5, 12, 26, 0.72);
+        color: #dceaff;
+        text-align: center;
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 650;
+        line-height: 1.25;
+        transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .downloads-resource-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(95, 208, 255, 0.78);
+        background: rgba(17, 39, 68, 0.9);
+        box-shadow: 0 9px 22px rgba(0, 0, 0, 0.24);
+    }
+
+    .downloads-resource-card .fire-video,
+    .downloads-resource-card .fire-logo {
+        display: block;
+        width: min(100%, 132px);
+        height: 82px;
+        max-width: 100%;
+        margin: 0;
+        object-fit: contain;
+        border-radius: 9px;
+        box-shadow: 0 0 14px rgba(95, 208, 255, 0.14);
+    }
+
+    .downloads-resource-card .fire-video {
+        background: #070d19;
+    }
+
+    @media (max-width: 900px) {
+        .downloads-layout {
+            grid-template-columns: 1fr;
+        }
+        .downloads-resource-card {
+            min-height: 132px;
+        }
+    }
+
+    @media (max-width: 560px) {
+        .downloads-panel,
+        .downloads-resources {
+            padding: 14px;
+        }
+        .downloads-left {
+            grid-template-columns: 1fr;
+        }
+        .downloads-resource-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .downloads-resource-card {
+            min-height: 118px;
+            padding: 9px 5px;
+            gap: 8px;
+            font-size: 0.76rem;
+        }
+        .downloads-resource-card .fire-video,
+        .downloads-resource-card .fire-logo {
+            height: 64px;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .downloads-resource-grid {
+            grid-template-columns: 1fr;
+        }
+        .downloads-resource-card {
+            min-height: 100px;
+        }
+    }
+</style>
