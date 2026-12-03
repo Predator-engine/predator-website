@@ -1,4 +1,4 @@
-<img width="1920" height="1200" alt="PREDATOR" src="https://github.com/user-attachments/assets/e1068603-1367-4997-a7e3-5a4ea580c54e" />
+<img width="1536" height="1024" alt="PREDATOR AI" src="https://github.com/user-attachments/assets/492fd9b0-1fc4-4f1c-8548-2f6a9a76f86c" />
 
 🐺 Predator Chess Engine — Technical Overview & Full Feature Documentation
 Predator is a modern, high‑performance UCI chess engine designed for players, analysts, correspondence competitors, and engine developers who demand cutting‑edge search technology, adaptive strategic behavior, and uncompromising tactical strength.
