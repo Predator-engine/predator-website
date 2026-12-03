@@ -1,21 +1,27 @@
 <img width="1536" height="1024" alt="PREDATOR AI" src="https://github.com/user-attachments/assets/492fd9b0-1fc4-4f1c-8548-2f6a9a76f86c" />
 
-
 ### About Predator Analyzer
 
-**Predator Analyzer** is a powerful chess analysis and training platform designed for players, coaches, and engine enthusiasts. The application combines advanced multi-engine analysis, position testing, game review, and online play functionality within a single modern environment.
+**Predator Analyzer** is an advanced all-in-one chess analysis, training, and online play platform designed for players, coaches, and engine enthusiasts.
 
-Key features include:
+The application combines powerful chess analysis tools with modern online connectivity, providing a complete environment for studying, testing, and playing chess.
 
-- Support for multiple UCI engines running simultaneously
+#### Key Features
+
+- Simultaneous support for multiple UCI engines
 - PGN game analysis and review
 - EPD and FEN position testing
-- Engine comparison and evaluation reports
+- Multi-engine comparison and evaluation reports
 - Direct play against chess engines
-- Lichess account integration through API token authentication
+- Integrated support for Chess.com and Lichess accounts
+- Lichess opening book integration (Lichess Book)
+- Direct Lichess gameplay connection through account authentication
 - Analysis result storage and management
 - Modern multilingual user interface
+- Advanced engine configuration and testing tools
 
-Predator Analyzer has been developed to provide an efficient all-in-one solution for chess analysis, training, research, and online competition. The project continues to evolve with new features and improvements focused on performance, usability, and advanced engine integration.
+Predator Analyzer has been developed to provide a unified platform where users can analyze games, test positions, compare engines, train, and play online without relying on multiple separate applications.
+
+The project aims to bring together the strengths of traditional chess software and modern online chess services into a single powerful environment.
 
 **Current Status:** Active Development and Testing
