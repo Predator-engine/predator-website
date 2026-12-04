@@ -1354,6 +1354,20 @@ img:focus, img:active {
 @media(max-width:720px){.project-detail-grid{grid-template-columns:1fr}.project-roadmap{margin:24px 12px}}
 </style>
 
+<style>
+  .analyzer-screens { margin: 30px 0 24px; padding: clamp(18px, 3vw, 30px); border: 1px solid rgba(95,208,255,.2); border-radius: 16px; background: rgba(3,8,18,.48); }
+  .analyzer-screens-heading { margin-bottom: 18px; }
+  .analyzer-screens-heading h3 { margin: 6px 0; color: #eafaff; font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
+  .analyzer-screens-heading p { margin: 0; color: #b9c9df; }
+  .analyzer-screenshot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .analyzer-screenshot-card { min-width: 0; margin: 0; padding: 10px; overflow: hidden; border: 1px solid rgba(95,208,255,.2); border-radius: 12px; background: linear-gradient(145deg, rgba(17,30,55,.86), rgba(7,12,25,.96)); }
+  .analyzer-screenshot-card a { display: block; overflow: hidden; border-radius: 8px; background: #080d18; }
+  .analyzer-screenshot-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; transition: transform .22s ease, filter .22s ease; }
+  .analyzer-screenshot-card a:hover img { transform: scale(1.025); filter: brightness(1.08); }
+  .analyzer-screenshot-card figcaption { padding: 10px 4px 2px; color: #dcefff; font-weight: 700; line-height: 1.4; }
+  @media (max-width: 680px) { .analyzer-screenshot-grid { grid-template-columns: 1fr; gap: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .analyzer-screenshot-card img { transition: none; } }
+</style>
 </head>
 
 
@@ -1365,7 +1379,7 @@ img:focus, img:active {
     <div id="current-time"></div>
     <div id="visitor-counter" aria-label="Total page visits">
         <span class="counter-label">Visits</span>
-        <span id="visitor-count" aria-live="polite">—</span>
+        <span id="visitor-count" aria-live="polite">…</span>
     </div>
     <div id="current-date"></div>
 </div>
@@ -1553,7 +1567,39 @@ img:focus, img:active {
         <article class="project-detail-card"><h3 data-i18n="analyzerCard7Title">Książki i ustawienia wyglądu</h3><p data-i18n="analyzerCard7">Program odczytuje książki BIN w formacie Polyglot. Pliki CTG przekazuje do silnika tylko wtedy, gdy silnik obsługuje odpowiednią opcję UCI. Można personalizować motyw, kolory pól, bierki, obramowania i ich rozmiar.</p></article>
         <article class="project-detail-card"><h3 data-i18n="analyzerCard8Title">Dwa języki i praca na Windows</h3><p data-i18n="analyzerCard8">Interfejs obsługuje Polski Angielski Hiszpański Niemiecki. Pakiet zawiera bibliotekę python-chess; uruchomienie z pliku BAT wymaga Python 3 dla Windows z Tkinterem.</p></article>
       </div>
-      <p class="project-note" data-i18n="analyzerAccuracyNote">Ważne: Analyzer współpracuje z wybranymi silnikami UCI — nie jest samodzielnym silnikiem szachowym. Zakres obsługiwanych opcji zależy także od konkretnego silnika.</p>
+      <section class="analyzer-screens" aria-labelledby="analyzer-screens-title">
+        <div class="analyzer-screens-heading">
+          <span class="analyzer-kicker">PREDATOR EPD ANALYZER</span>
+          <h3 id="analyzer-screens-title" data-i18n="analyzerScreensTitle">Program screenshots</h3>
+          <p data-i18n="analyzerScreensIntro">A closer look at the main workspace, game analysis and online chess features.</p>
+        </div>
+        <div class="analyzer-screenshot-grid">
+          <figure class="analyzer-screenshot-card">
+            <a href="analyzer-main-window.png" target="_blank" rel="noopener noreferrer" aria-label="Open the main window screenshot">
+              <img src="analyzer-main-window.png" alt="Predator EPD Analyzer main window" loading="lazy" decoding="async">
+            </a>
+            <figcaption data-i18n="analyzerScreenMain">Main window</figcaption>
+          </figure>
+          <figure class="analyzer-screenshot-card">
+            <a href="analyzer-game-analysis.png" target="_blank" rel="noopener noreferrer" aria-label="Open the game analysis screenshot">
+              <img src="analyzer-game-analysis.png" alt="Predator EPD Analyzer game analysis window" loading="lazy" decoding="async">
+            </a>
+            <figcaption data-i18n="analyzerScreenAnalysis">Game analysis window</figcaption>
+          </figure>
+          <figure class="analyzer-screenshot-card">
+            <a href="analyzer-lichess-bot.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Lichess bot play screenshot">
+              <img src="analyzer-lichess-bot.png" alt="Predator EPD Analyzer Lichess bot play window" loading="lazy" decoding="async">
+            </a>
+            <figcaption data-i18n="analyzerScreenLichess">Lichess bot play</figcaption>
+          </figure>
+          <figure class="analyzer-screenshot-card">
+            <a href="analyzer-lichess-chesscom.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Lichess and Chess.com screenshot">
+              <img src="analyzer-lichess-chesscom.png" alt="Predator EPD Analyzer Lichess and Chess.com accounts and game search" loading="lazy" decoding="async">
+            </a>
+            <figcaption data-i18n="analyzerScreenAccounts">Lichess and Chess.com accounts and game search</figcaption>
+          </figure>
+        </div>
+      </section>      <p class="project-note" data-i18n="analyzerAccuracyNote">Ważne: Analyzer współpracuje z wybranymi silnikami UCI — nie jest samodzielnym silnikiem szachowym. Zakres obsługiwanych opcji zależy także od konkretnego silnika.</p>
       <div class="analyzer-actions">
         <a class="analyzer-btn secondary" href="technical-guide.html">Dokumentacja Analyzer i silnika / Technical guide ↗</a>
         <a class="analyzer-btn primary" href="https://mega.nz/fm/gj4RDTZS" target="_blank" rel="noopener noreferrer">Open MEGA location ↗</a>
@@ -1856,8 +1902,8 @@ updateClock();
       analyzerCard5Title:'Gra z silnikiem i Lichess', analyzerCard5:'Rozgrywaj partie lokalnie z wybranym silnikiem albo korzystaj z integracji Lichess Bot API. Funkcja botów wymaga konta typu BOT i tokena z uprawnieniem bot:play.',
       analyzerCard6Title:'Ocena pozycji na żywo', analyzerCard6:'W oknie partii Lichess widoczna jest skala przewagi, ocena silnika z perspektywy białych i orientacyjne procentowe szanse obu stron. Procenty są przybliżeniem, nie prognozą wyniku.',
       analyzerCard7Title:'Książki i ustawienia wyglądu', analyzerCard7:'Program odczytuje książki BIN w formacie Polyglot. Pliki CTG przekazuje do silnika tylko wtedy, gdy silnik obsługuje odpowiednią opcję UCI. Można personalizować motyw, kolory pól, bierki, obramowania i ich rozmiar.',
-      analyzerCard8Title:'Języki i praca na Windows', analyzerCard8:'Interfejs obsługuje polski angielski hiszpanski niemiecki. Pakiet zawiera bibliotekę python-chess; uruchomienie z pliku BAT wymaga Python 3 dla Windows z Tkinterem.',
-      analyzerAccuracyNote:'Ważne: Analyzer współpracuje z wybranymi silnikami UCI — nie jest samodzielnym silnikiem szachowym. Zakres obsługiwanych opcji zależy także od konkretnego silnika.',
+      analyzerCard8Title:'Cztery języki interfejsu', analyzerCard8:'Interfejs programu jest dostępny w czterech językach: polskim, angielskim, hiszpańskim i niemieckim. Pakiet zawiera bibliotekę python-chess; uruchomienie z pliku BAT wymaga Python 3 dla Windows z Tkinterem.',
+      analyzerScreensTitle:'Zrzuty ekranu programu', analyzerScreensIntro:'Zobacz główne okno, analizę partii i funkcje gry online.', analyzerScreenMain:'Okno główne', analyzerScreenAnalysis:'Okno analizy partii', analyzerScreenLichess:'Gra z botem Lichess', analyzerScreenAccounts:'Lichess i Chess.com — konta i wyszukiwanie partii', analyzerAccuracyNote:'Ważne: Analyzer współpracuje z wybranymi silnikami UCI — nie jest samodzielnym silnikiem szachowym. Zakres obsługiwanych opcji zależy także od konkretnego silnika.',
        ecosystemTitle:'Na szachownicy nie ma litości — SOLIDOR i Copilot', ecosystemLead:'Dwa odrębne projekty silnikowe, każdy z własną identyfikacją i sekcją pobierania. Wspólna prezentacja pokazuje je jako część większej pracowni szachowej, zachowując osobne pakiety i informacje o każdym projekcie.', solidorDesc:'Oficjalny projekt silnika szachowego SOLIDOR. Zobacz dostępne wydanie i przejdź do dedykowanego pakietu.', copilotDesc:'Projekt silnika szachowego Copilot, prezentowany obok SOLIDOR z osobnym pakietem do pobrania.', ecosystemTagline:'Na szachownicy nie ma litości. W analizie liczy się precyzja. Projekt powstał z fascynacji niekończącym się wyzwaniem, jakim są szachy komputerowe.', featuresTitle:'Najważniejsze funkcje', downloadsTitle:'Pobieranie', creditsTitle:'Autorzy i licencja', aiTitle:'WSPÓŁPRACOWNICY AI',
       aboutIntro:'PREDATOR to flagowy projekt silnika szachowego rozwijany przez Eugeniusza Olesińskiego. Łączy rozpoznawalny charakter gry, wydania silnika zgodne z UCI, kompilacje dostosowane do możliwości sprzętu oraz materiały szachowe. To niezależny projekt rozwijany w praktyce: łączy pracę nad silnikiem, testowanie, zasoby debiutowe i opinie miłośników szachów komputerowych. Jego ambicją jest nie tylko udostępnianie programu, lecz także stworzenie czytelnego miejsca dla projektu i osób zainteresowanych jego rozwojem.',
       predDetail1Title:'Silnik i kompatybilność', predDetail1:'Na stronie udostępniono osobne pakiety x64 AVX2 i BMI2. Lista funkcji wymienia także obsługę UCI, MultiPV, tablic Syzygy, wielowątkowość i konfigurowalny rozmiar hash.',
@@ -1887,8 +1933,8 @@ updateClock();
       analyzerCard5Title:'Play against an engine and Lichess', analyzerCard5:'Play locally against a selected engine or use the Lichess Bot API integration. Bot functionality requires a BOT account and a token with the bot:play permission.',
       analyzerCard6Title:'Live position evaluation', analyzerCard6:'The Lichess game window displays an advantage bar, the engine score from White’s perspective and approximate winning chances for both sides. Percentages are estimates, not predictions.',
       analyzerCard7Title:'Opening books and appearance', analyzerCard7:'The program reads BIN books in Polyglot format. CTG files are passed to an engine only if it supports the relevant UCI option. Users can customize the theme, board and piece colours, outlines and piece size.',
-      analyzerCard8Title:'Languages and Windows workflow', analyzerCard8:'The interface supports Polish English Spanish Geman. The package includes python-chess; launching with the BAT file requires Python 3 for Windows with Tkinter.',
-      analyzerAccuracyNote:'Important: Analyzer works with selected UCI engines — it is not a chess engine by itself. Available options also depend on the selected engine.',
+      analyzerCard8Title:'Four interface languages', analyzerCard8:'The program interface is available in four languages: Polish, English, Spanish and German. The package includes python-chess; launching with the BAT file requires Python 3 for Windows with Tkinter.',
+      analyzerScreensTitle:'Program screenshots', analyzerScreensIntro:'Explore the main workspace, game analysis and online chess features.', analyzerScreenMain:'Main window', analyzerScreenAnalysis:'Game analysis window', analyzerScreenLichess:'Lichess bot play', analyzerScreenAccounts:'Lichess and Chess.com accounts and game search', analyzerAccuracyNote:'Important: Analyzer works with selected UCI engines — it is not a chess engine by itself. Available options also depend on the selected engine.',
        ecosystemTitle:'No mercy on the chessboard — SOLIDOR & Copilot', ecosystemLead:'Two separate engine projects, each with its own identity and download area. This section brings them together as part of the wider chess workshop while keeping their packages and project information distinct.', solidorDesc:'Official SOLIDOR chess engine project. Explore the available build and its dedicated download package.', copilotDesc:'Copilot chess engine project, presented alongside SOLIDOR with a separate download package.', ecosystemTagline:'No mercy on the board. Precision in analysis. A project built around the endless challenge of computer chess.', featuresTitle:'Key Features', downloadsTitle:'Downloads', creditsTitle:'Credits & License', aiTitle:'AI COLLABORATORS',
       aboutIntro:'PREDATOR is the main chess-engine project created by Eugeniusz Olesiński. It is presented as a UCI-compatible engine focused on dynamic, tactical play, with builds prepared for modern PCs. The project brings together engine releases, opening-book resources, video material and a dedicated community space.',
       predDetail1Title:'Engine and compatibility', predDetail1:'The website provides separate x64 AVX2 and BMI2 packages. Its feature list also mentions UCI operation, MultiPV, Syzygy tablebases, multi-threading and configurable hash size.',
