@@ -1,28 +1,34 @@
 (() => {
     const countElement = document.getElementById("visitor-count");
-    if (!countElement || window.location.hostname !== "predator-engine.github.io") return;
+    if (!countElement) return;
 
-    const callbackName = `predatorCounter_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-    const script = document.createElement("script");
-    const endpoint = "https://counterapi.com/api/predator-engine.github.io/view/predator-website-home";
+    countElement.textContent = "…";
 
-    const finish = (value) => {
-        countElement.textContent = value;
-        delete window[callbackName];
-        script.remove();
-    };
+    // Count unique visits only on the published GitHub Pages site.
+    if (window.location.hostname !== "predator-engine.github.io") {
+        countElement.textContent = "—";
+        return;
+    }
 
-    window[callbackName] = (result) => {
-        const count = Number(result?.value);
-        finish(Number.isFinite(count) ? count.toLocaleString("en-US") : "—");
-    };
+    const endpoint = new URL(
+        "https://counterapi.com/api/predator-engine.github.io/view/predator-website-home"
+    );
+    endpoint.searchParams.set("unique", "true");
 
-    script.async = true;
-    script.onerror = () => finish("—");
-    script.src = `${endpoint}?callback=${encodeURIComponent(callbackName)}&unique=true`;
-    document.head.appendChild(script);
-
-    window.setTimeout(() => {
-        if (window[callbackName]) finish("—");
-    }, 10000);
+    fetch(endpoint, { cache: "no-store", mode: "cors" })
+        .then((response) => {
+            if (!response.ok) throw new Error(`CounterAPI returned ${response.status}`);
+            return response.json();
+        })
+        .then((result) => {
+            const count = Number(result?.value);
+            if (!Number.isFinite(count)) throw new Error("CounterAPI returned no count");
+            countElement.textContent = count.toLocaleString("en-US");
+            countElement.title = "Unique website visitors";
+        })
+        .catch((error) => {
+            console.error("Visitor counter could not be loaded:", error);
+            countElement.textContent = "Unavailable";
+            countElement.title = "The visitor counter service could not be reached";
+        });
 })();
