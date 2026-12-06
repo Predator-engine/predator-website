@@ -1356,13 +1356,14 @@ img:focus, img:active {
   .analyzer-screens-heading { margin-bottom: 18px; }
   .analyzer-screens-heading h3 { margin: 6px 0; color: #eafaff; font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
   .analyzer-screens-heading p { margin: 0; color: #b9c9df; }
-  .analyzer-screenshot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .analyzer-screenshot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .analyzer-screenshot-card { min-width: 0; margin: 0; padding: 10px; overflow: hidden; border: 1px solid rgba(95,208,255,.2); border-radius: 12px; background: linear-gradient(145deg, rgba(17,30,55,.86), rgba(7,12,25,.96)); }
   .analyzer-screenshot-card a { display: block; overflow: hidden; border-radius: 8px; background: #080d18; }
-  .analyzer-screenshot-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; transition: transform .22s ease, filter .22s ease; }
+  .analyzer-screenshot-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background:#050914; transition: transform .22s ease, filter .22s ease; }
   .analyzer-screenshot-card a:hover img { transform: scale(1.025); filter: brightness(1.08); }
   .analyzer-screenshot-card figcaption { padding: 10px 4px 2px; color: #dcefff; font-weight: 700; line-height: 1.4; }
-  @media (max-width: 680px) { .analyzer-screenshot-grid { grid-template-columns: 1fr; gap: 12px; } }
+  @media (max-width: 980px) { .analyzer-screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+  @media (max-width: 620px) { .analyzer-screenshot-grid { grid-template-columns: 1fr; gap: 12px; } }
   @media (prefers-reduced-motion: reduce) { .analyzer-screenshot-card img { transition: none; } }
 </style>
 <style>
@@ -1582,38 +1583,68 @@ img:focus, img:active {
         <article class="project-detail-card"><h3 data-i18n="analyzerCard5Title">Gra z silnikiem i Lichess</h3><p data-i18n="analyzerCard5">Rozgrywaj partie lokalnie z wybranym silnikiem albo korzystaj z integracji Lichess Bot API. Funkcja botów wymaga konta typu BOT i tokena z uprawnieniem bot:play.</p></article>
         <article class="project-detail-card"><h3 data-i18n="analyzerCard6Title">Ocena pozycji na żywo</h3><p data-i18n="analyzerCard6">W oknie partii Lichess widoczna jest skala przewagi, ocena silnika z perspektywy białych i orientacyjne procentowe szanse obu stron. Procenty są przybliżeniem, nie prognozą wyniku.</p></article>
         <article class="project-detail-card"><h3 data-i18n="analyzerCard7Title">Książki i ustawienia wyglądu</h3><p data-i18n="analyzerCard7">Program odczytuje książki BIN w formacie Polyglot. Pliki CTG przekazuje do silnika tylko wtedy, gdy silnik obsługuje odpowiednią opcję UCI. Można personalizować motyw, kolory pól, bierki, obramowania i ich rozmiar.</p></article>
-        <article class="project-detail-card"><h3 data-i18n="analyzerCard8Title">Dwa języki i praca na Windows</h3><p data-i18n="analyzerCard8">Interfejs obsługuje Polski Angielski Hiszpański Niemiecki. Pakiet zawiera bibliotekę python-chess; uruchomienie z pliku BAT wymaga Python 3 dla Windows z Tkinterem.</p></article>
+        <article class="project-detail-card"><h3 data-i18n="analyzerCard8Title">Four interface languages</h3><p data-i18n="analyzerCard8">The application supports English, Polish, Spanish and German. The package includes python-chess; running the BAT launcher requires Python 3 for Windows with Tkinter.</p></article>
       </div>
       <section class="analyzer-screens" aria-labelledby="analyzer-screens-title">
         <div class="analyzer-screens-heading">
           <span class="analyzer-kicker">PREDATOR EPD ANALYZER</span>
-          <h3 id="analyzer-screens-title" data-i18n="analyzerScreensTitle">Program screenshots</h3>
-          <p data-i18n="analyzerScreensIntro">A closer look at the main workspace, game analysis and online chess features.</p>
+          <h3 id="analyzer-screens-title" data-i18n="analyzerScreensTitle">Predator Analyzer screenshots</h3>
+          <p data-i18n="analyzerScreensIntro">Explore the current interface, analysis tools and online chess features. Select any image to view it full size.</p>
         </div>
         <div class="analyzer-screenshot-grid">
           <figure class="analyzer-screenshot-card">
-            <a href="analyzer-main-window.png" target="_blank" rel="noopener noreferrer" aria-label="Open the main window screenshot">
-              <img src="analyzer-main-window.png" alt="Predator EPD Analyzer main window" loading="lazy" decoding="async">
+            <a href="analyzer-screen-main-workspace.png" target="_blank" rel="noopener noreferrer" aria-label="View the main workspace screenshot full size">
+              <img src="analyzer-screen-main-workspace.jpg" alt="Predator EPD Analyzer main workspace with engine slots, position input and chessboard" loading="lazy" decoding="async">
             </a>
-            <figcaption data-i18n="analyzerScreenMain">Main window</figcaption>
+            <figcaption>Main workspace — configure engines, prepare positions and work with the board.</figcaption>
           </figure>
           <figure class="analyzer-screenshot-card">
-            <a href="analyzer-game-analysis.png" target="_blank" rel="noopener noreferrer" aria-label="Open the game analysis screenshot">
-              <img src="analyzer-game-analysis.png" alt="Predator EPD Analyzer game analysis window" loading="lazy" decoding="async">
+            <a href="analyzer-screen-lichess-account.png" target="_blank" rel="noopener noreferrer" aria-label="View the Lichess account screenshot full size">
+              <img src="analyzer-screen-lichess-account.jpg" alt="Lichess account connection, game controls and board inside Predator EPD Analyzer" loading="lazy" decoding="async">
             </a>
-            <figcaption data-i18n="analyzerScreenAnalysis">Game analysis window</figcaption>
+            <figcaption>Lichess account — connect, find opponents and manage games.</figcaption>
           </figure>
           <figure class="analyzer-screenshot-card">
-            <a href="analyzer-lichess-bot.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Lichess bot play screenshot">
-              <img src="analyzer-lichess-bot.png" alt="Predator EPD Analyzer Lichess bot play window" loading="lazy" decoding="async">
+            <a href="analyzer-screen-chesscom-account.png" target="_blank" rel="noopener noreferrer" aria-label="View the Chess.com account screenshot full size">
+              <img src="analyzer-screen-chesscom-account.jpg" alt="Chess.com account tools for opening profiles and downloading public PGN games" loading="lazy" decoding="async">
             </a>
-            <figcaption data-i18n="analyzerScreenLichess">Lichess bot play</figcaption>
+            <figcaption>Chess.com — open profiles and access public PGN game archives.</figcaption>
           </figure>
           <figure class="analyzer-screenshot-card">
-            <a href="analyzer-lichess-chesscom.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Lichess and Chess.com screenshot">
-              <img src="analyzer-lichess-chesscom.png" alt="Predator EPD Analyzer Lichess and Chess.com accounts and game search" loading="lazy" decoding="async">
+            <a href="analyzer-screen-lichess-bot.png" target="_blank" rel="noopener noreferrer" aria-label="View the Lichess BOT screenshot full size">
+              <img src="analyzer-screen-lichess-bot.jpg" alt="Lichess BOT account setup, engine selection and challenge settings" loading="lazy" decoding="async">
             </a>
-            <figcaption data-i18n="analyzerScreenAccounts">Lichess and Chess.com accounts and game search</figcaption>
+            <figcaption>Lichess BOT — configure the bot account, engine and challenge settings.</figcaption>
+          </figure>
+          <figure class="analyzer-screenshot-card">
+            <a href="analyzer-screen-engine-analysis.png" target="_blank" rel="noopener noreferrer" aria-label="View the engine analysis screenshot full size">
+              <img src="analyzer-screen-engine-analysis.jpg" alt="Engine analysis results, principal variation and evaluated chess position" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Engine analysis — review evaluations, best lines and board positions.</figcaption>
+          </figure>
+          <figure class="analyzer-screenshot-card">
+            <a href="analyzer-screen-pgn-browser.png" target="_blank" rel="noopener noreferrer" aria-label="View the PGN browser screenshot full size">
+              <img src="analyzer-screen-pgn-browser.jpg" alt="PGN game browser with move list, analysis panel and variation tools" loading="lazy" decoding="async">
+            </a>
+            <figcaption>PGN game browser — navigate moves, inspect variations and annotate games.</figcaption>
+          </figure>
+          <figure class="analyzer-screenshot-card">
+            <a href="analyzer-screen-local-game.png" target="_blank" rel="noopener noreferrer" aria-label="View the local engine game screenshot full size">
+              <img src="analyzer-screen-local-game.jpg" alt="Local chess game against a selected UCI engine with clock and evaluation panel" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Play against an engine — choose a side, set the clock and start a local game.</figcaption>
+          </figure>
+          <figure class="analyzer-screenshot-card">
+            <a href="analyzer-screen-position-editor.png" target="_blank" rel="noopener noreferrer" aria-label="View the position editor screenshot full size">
+              <img src="analyzer-screen-position-editor.jpg" alt="Chess position editor for placing pieces and setting FEN details" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Position editor — place pieces and set the side to move, castling and en passant.</figcaption>
+          </figure>
+          <figure class="analyzer-screenshot-card">
+            <a href="analyzer-screen-appearance.png" target="_blank" rel="noopener noreferrer" aria-label="View the appearance settings screenshot full size">
+              <img src="analyzer-screen-appearance.jpg" alt="Appearance settings for application theme, piece style and board colors" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Appearance — personalize the theme, piece style, colors and board scale.</figcaption>
           </figure>
         </div>
       </section>      <p class="project-note" data-i18n="analyzerAccuracyNote">Ważne: Analyzer współpracuje z wybranymi silnikami UCI — nie jest samodzielnym silnikiem szachowym. Zakres obsługiwanych opcji zależy także od konkretnego silnika.</p>
@@ -1934,7 +1965,7 @@ updateClock();
       analyzerCard6Title:'Live position evaluation', analyzerCard6:'The Lichess game window displays an advantage bar, the engine score from White’s perspective and approximate winning chances for both sides. Percentages are estimates, not predictions.',
       analyzerCard7Title:'Opening books and appearance', analyzerCard7:'The program reads BIN books in Polyglot format. CTG files are passed to an engine only if it supports the relevant UCI option. Users can customize the theme, board and piece colours, outlines and piece size.',
       analyzerCard8Title:'Four interface languages', analyzerCard8:'The program interface is available in four languages: Polish, English, Spanish and German. The package includes python-chess; launching with the BAT file requires Python 3 for Windows with Tkinter.',
-      analyzerScreensTitle:'Program screenshots', analyzerScreensIntro:'Explore the main workspace, game analysis and online chess features.', analyzerScreenMain:'Main window', analyzerScreenAnalysis:'Game analysis window', analyzerScreenLichess:'Lichess bot play', analyzerScreenAccounts:'Lichess and Chess.com accounts and game search', analyzerAccuracyNote:'Important: Analyzer works with selected UCI engines — it is not a chess engine by itself. Available options also depend on the selected engine.',
+      analyzerScreensTitle:'Predator Analyzer screenshots', analyzerScreensIntro:'Explore the current interface, analysis tools and online chess features. Select any image to view it full size.', analyzerScreenMain:'Main window', analyzerScreenAnalysis:'Game analysis window', analyzerScreenLichess:'Lichess bot play', analyzerScreenAccounts:'Lichess and Chess.com accounts and game search', analyzerAccuracyNote:'Important: Analyzer works with selected UCI engines — it is not a chess engine by itself. Available options also depend on the selected engine.',
        ecosystemTitle:'No mercy on the chessboard — SOLIDOR & Copilot', ecosystemLead:'Two separate engine projects, each with its own identity and download area. This section brings them together as part of the wider chess workshop while keeping their packages and project information distinct.', solidorDesc:'Official SOLIDOR chess engine project. Explore the available build and its dedicated download package.', copilotDesc:'Copilot chess engine project, presented alongside SOLIDOR with a separate download package.', ecosystemTagline:'No mercy on the board. Precision in analysis. A project built around the endless challenge of computer chess.', featuresTitle:'Key Features', downloadsTitle:'Downloads', buildAvx2Tag:'CPU-OPTIMIZED BUILD', buildAvx2Desc:'Compiled for processors that support AVX2 instructions. Choose it only if your CPU supports AVX2; an incompatible build may not start.', buildBmi2Tag:'CPU-OPTIMIZED BUILD', buildBmi2Desc:'Compiled for processors that support BMI2 instructions. Check your CPU model before downloading; a build requiring unsupported instructions may not start.', buildUniversalTag:'GENERAL-PURPOSE BUILD', buildUniversalDesc:'A general-purpose build for wider compatibility. If you are unsure which instruction set your processor supports, ask before choosing AVX2 or BMI2.', buildDownload:'Download build ↗', buildUniversalLink:'Open download folder ↗', creditsTitle:'Credits & License', aiTitle:'AI COLLABORATORS',
       aboutIntro:'PREDATOR is the main chess-engine project created by Eugeniusz Olesiński. It is presented as a UCI-compatible engine focused on dynamic, tactical play, with builds prepared for modern PCs. The project brings together engine releases, opening-book resources, video material and a dedicated community space.',
       predDetail1Title:'Engine and compatibility', predDetail1:'The website provides separate x64 AVX2 and BMI2 packages. Its feature list also mentions UCI operation, MultiPV, Syzygy tablebases, multi-threading and configurable hash size.',
@@ -2115,6 +2146,8 @@ header .database-access { display:inline-flex; align-items:center; justify-conte
         }
     }
 </style>
+
+
 
 
 
